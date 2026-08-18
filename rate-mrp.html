@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pooja Handicrafts — MRP Rate List</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grain"></div>
+<div class="site-nav" id="site-nav"></div>
+
+<main>
+  <section class="wrap">
+    <div class="ledger-head">
+      <div class="hallmark">
+        <span class="hm-letter" style="font-size:15px;letter-spacing:.03em;">MRP</span>
+        <span class="hm-sub">Rate List</span>
+      </div>
+      <div class="ledger-head-text">
+        <p class="kicker" style="margin-bottom:4px;">Current price list</p>
+        <h2 id="rate-title" style="font-family:var(--font-display);font-size:22px;margin:0;"></h2>
+        <p id="rate-sub" style="margin:2px 0 0;color:var(--ivory-dim);font-size:13px;"></p>
+      </div>
+      <div class="ledger-totals">
+        <div class="t"><div class="n" id="t-count">—</div><div class="k">Items</div></div>
+        <div class="t"><div class="n" id="t-avg">—</div><div class="k">Avg. rate</div></div>
+      </div>
+    </div>
+
+
+    <div class="table-wrap">
+      <table class="ledger">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Code</th>
+            <th>Item</th>
+            <th>Finish</th>
+            <th>Size (L×W×H)</th>
+            <th class="num">MRP Rate</th>
+          </tr>
+        </thead>
+        <tbody id="ledger-body"><!-- filled by app.js --></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="products.js"></script>
+<script src="app.js"></script>
+<script>
+  mountNav('mrp');
+  mountFooter();
+  initLedger('mrp');
+</script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pooja Handicrafts — Party Rates</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="grain"></div>
+<div class="site-nav" id="site-nav"></div>
+
+<main>
+  <!-- PIN entry -->
+  <div class="gate-wrap" id="pin-gate">
+    <div class="gate-card">
+      <div class="hallmark">
+        <span class="hm-letter" style="font-size:26px;">•••</span>
+        <span class="hm-sub">Enter PIN</span>
+      </div>
+      <h2>Your rate list</h2>
+      <p>Enter the PIN you were given to view your own price list. It's different for every party.</p>
+      <form id="pin-form" autocomplete="off">
+        <input id="pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="••••" aria-label="PIN">
+        <button class="btn btn-primary" type="submit">View my rates</button>
+        <p class="pin-error" id="pin-error">That PIN isn't recognized — check with whoever gave it to you and try again.</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Revealed after correct PIN -->
+  <section class="wrap" id="rate-content" style="display:none;">
+    <div class="rate-signout">
+      <button type="button" onclick="signOutOfRates()">Not you? Sign out</button>
+    </div>
+    <div class="ledger-head">
+      <div class="hallmark">
+        <span class="hm-letter" id="rate-stamp"></span>
+        <span class="hm-sub">Rate List</span>
+      </div>
+      <div class="ledger-head-text">
+        <p class="kicker" style="margin-bottom:4px;">Your price list</p>
+        <h2 id="rate-title" style="font-family:var(--font-display);font-size:22px;margin:0;"></h2>
+        <p id="rate-sub" style="margin:2px 0 0;color:var(--ivory-dim);font-size:13px;"></p>
+      </div>
+      <div class="ledger-totals">
+        <div class="t"><div class="n" id="t-count">—</div><div class="k">Items</div></div>
+        <div class="t"><div class="n" id="t-avg">—</div><div class="k">Avg. rate</div></div>
+      </div>
+    </div>
+
+    <div class="private-notice">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+      <span><strong>This is your private rate list.</strong> Please don't share your PIN — each party sees different pricing on this same page.</span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="ledger">
+        <thead>
+          <tr>
+            <th></th>
+            <th>Code</th>
+            <th>Item</th>
+            <th>Finish</th>
+            <th>Size (L×W×H)</th>
+            <th class="num">Your Rate</th>
+          </tr>
+        </thead>
+        <tbody id="ledger-body"><!-- filled by app.js --></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="products.js"></script>
+<script src="access.js"></script>
+<script src="app.js"></script>
+<script>
+  mountNav('rates');
+  mountFooter();
+  initPinGate();
+</script>
+</body>
+</html>
